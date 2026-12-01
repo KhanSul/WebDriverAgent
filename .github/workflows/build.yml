@@ -7,9 +7,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          xcodebuild clean build-for-testing -project WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner -sdk iphoneos -configuration Debug CODE_SIGNING_ALLOWED=NO -derivedDataPath build
+          xcodebuild clean build-for-testing -project WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner -sdk iphoneos -configuration Debug CODE_SIGNING_ALLOWED=NO DEBUG_INFORMATION_FORMAT=dwarf -derivedDataPath build
           mkdir Payload
           cp -r build/Build/Products/Debug-iphoneos/WebDriverAgentRunner-Runner.app Payload/
+          find Payload -name "*.dSYM" -prune -exec rm -rf {} +
           zip -r WDA.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
